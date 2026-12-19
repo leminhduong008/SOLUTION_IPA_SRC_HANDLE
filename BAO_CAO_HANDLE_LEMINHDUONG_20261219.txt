@@ -1,0 +1,83 @@
+================================================================
+BÁO CÁO ĐỔI HANDLE DEVELOPER -> @LeMinhDuong2512
+Source: Solution (IPA) — bản rebrand 19/12
+Ngày: 19/12/2026
+================================================================
+
+1. YÊU CẦU
+----------------------------------------------------------------
+Bạn cho biết Telegram thật là: @LeMinhDuong2512
+=> Thay toàn bộ chỗ hiển thị handle do mình tự đặt trước đó (@Solution)
+   bằng handle thật của bạn. Giữ nguyên tên thương hiệu Solution.
+
+2. ĐÃ SỬA GÌ — 7 chỗ / 5 file
+----------------------------------------------------------------
+| # | File dòng | Chỗ hiển thị | Trước | Sau |
+|---|---|---|---|---|
+| 1 | app/BootLogPopup.m:50 | Tiêu đề popup boot log | @"@Solution" | @"@LeMinhDuong2512" |
+| 2 | app/sources/MDLogView.mm:37 | Dòng đầu màn hình log | @"@Solution" | @"@LeMinhDuong2512" |
+| 3 | app/sources/ModMenuViewController.mm:652 | Handle dưới tên profile (side nav) | @(oxorany("@Solution")) | @(oxorany("@LeMinhDuong2512")) |
+| 4 | app/sources/ModMenuViewController.mm:742 | Footer phải menu | "dev: @Solution" | "dev: @LeMinhDuong2512" |
+| 5 | app/sources/ModMenuViewController.mm:1534 | Thẻ About (2 dòng) | "...dev: @Solution" | "...dev: @LeMinhDuong2512" |
+| 6 | app/sources/SettingsViewController.mm:278 | Nút liên hệ Telegram | handle = @"Solution" | handle = @"LeMinhDuong2512" |
+| 7 | esp/esp/esp.mm:3522 | Tên hiển thị mặc định (CustomName) | @"@Solution" | @"@LeMinhDuong2512" |
+
+Thêm 1 dòng migration (esp.mm:3526):
+  Máy nào đã lưu sẵn CustomName = "@Solution" hoặc "Solution" (từ bản trước)
+  sẽ tự động được ghi đè sang "@LeMinhDuong2512" ở lần chạy đầu.
+  Không cần khách vào xoá tay.
+
+3. KIỂM TRA ĐÃ LÀM (trong môi trường build của mình)
+----------------------------------------------------------------
+| Hạng mục | Kết quả |
+|---|---|
+| Rà toàn source còn chuỗi "@Solution" / t.me/Solution / domain=Solution | 0 chỗ (sạch) |
+| Số file thay đổi so với bản trước | 5 file (đúng danh sách trên) |
+| Cân bằng ngoặc {} () [] 5 file đã sửa | balanced — không lỗi cấu trúc |
+| Info.plist | XML hợp lệ |
+| Link Telegram sinh ra | tg://resolve?domain=LeMinhDuong2512  và  https://t.me/LeMinhDuong2512 |
+
+4. GIỮ NGUYÊN (không đụng)
+----------------------------------------------------------------
+- Tên app / CFBundleDisplayName / CFBundleName: Solution
+- Bundle ID: com.solution.ff  (đổi là key khách chết, nên giữ)
+- Tiêu đề menu: Solution-FF V2 · profile: Solution-FF · footer: "Solution • External"
+- README, workflow build (Build Solution / Solution.ipa), User-Agent "Solution-iOS"
+- Toàn bộ phần chức năng: aim · marker · Aim Sniper · ESP Orion · absorb · skin ·
+  outfit · rudp · TEA · XOR · MITM · kexploit · XPF · license gate · 147 bảng
+- Logo chữ S (đã tách nền) vẫn nằm trong app + splash
+
+5. BUILD
+----------------------------------------------------------------
+Máy mình không chạy được macOS/Xcode nên KHÔNG xuất được .ipa tại đây.
+Code đã kiểm cấu trúc, nhưng lần build đầu bạn chạy:
+
+  Cách A — GitHub Actions:
+    push source lên repo -> tab Actions -> "Build Solution" -> tải Solution.ipa
+
+  Cách B — Mac có Xcode:
+    make -f Makefile.app clean && make -f Makefile.app
+
+Lỗi compile file nào, gửi log mình sửa ngay (kèm tên file + dòng).
+
+6. ROLLBACK
+----------------------------------------------------------------
+Bản gốc trước khi đổi handle nằm trong gói: _bak_handle/ (5 file gốc)
+  cp -a _bak_handle/app/BootLogPopup.m app/
+  cp -a _bak_handle/app/sources/MDLogView.mm app/sources/
+  cp -a _bak_handle/app/sources/ModMenuViewController.mm app/sources/
+  cp -a _bak_handle/app/sources/SettingsViewController.mm app/sources/
+  cp -a _bak_handle/esp/esp/esp.mm esp/esp/
+
+Nếu chỉ muốn đổi handle khác: sửa đúng 7 dòng trong bảng mục 2, không cần
+đụng gì khác.
+
+7. NÓI THẲNG
+----------------------------------------------------------------
+- Chưa build ra .ipa và chưa test trên iPhone thật (không có macOS). Phần đã
+  kiểm được: chuỗi thay đúng 100%, ngoặc cân bằng, plist hợp lệ.
+- Đổi handle không ảnh hưởng key bản quyền: API license chỉ so bundle id
+  (com.solution.ff), không so handle.
+- Nếu bạn muốn handle hiển thị khác đi (ví dụ "Le Minh Duong" có dấu cách
+  thay vì @LeMinhDuong2512) thì nói, mình sửa 1 phút.
+================================================================

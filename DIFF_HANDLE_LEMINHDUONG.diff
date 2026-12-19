@@ -1,0 +1,85 @@
+diff -r _bak_handle/app/BootLogPopup.m Solution/app/BootLogPopup.m
+--- _bak_handle/app/BootLogPopup.m
++++ Solution/app/BootLogPopup.m
+@@ -47,7 +47,7 @@
+         self.backgroundColor = [UIColor colorWithRed:0.02 green:0.03 blue:0.02 alpha:0.97];
+ 
+         UILabel *title = [[UILabel alloc] initWithFrame:CGRectMake(14, 10, 200, 18)];
+-        title.text = @"@Solution";
++        title.text = @"@LeMinhDuong2512";
+         title.font = [UIFont monospacedSystemFontOfSize:12 weight:UIFontWeightBold];
+         title.textColor = [UIColor whiteColor];
+         [self addSubview:title];
+diff -r _bak_handle/app/sources/MDLogView.mm Solution/app/sources/MDLogView.mm
+--- _bak_handle/app/sources/MDLogView.mm
++++ Solution/app/sources/MDLogView.mm
+@@ -34,7 +34,7 @@
+     if (uname(&u) == 0) model = [NSString stringWithCString:u.machine encoding:NSUTF8StringEncoding];
+ 
+     NSArray<NSString *> *lines = @[
+-        @"@Solution",
++        @"@LeMinhDuong2512",
+         [NSString stringWithFormat:@"External for Free Fire | Version: %@ (%@)", version, build],
+         [NSString stringWithFormat:@"%@ • iOS %@", model, [[UIDevice currentDevice] systemVersion]],
+     ];
+diff -r _bak_handle/app/sources/ModMenuViewController.mm Solution/app/sources/ModMenuViewController.mm
+--- _bak_handle/app/sources/ModMenuViewController.mm
++++ Solution/app/sources/ModMenuViewController.mm
+@@ -649,7 +649,7 @@
+     pn.minimumScaleFactor = 0.75f;
+     [prof addSubview:pn];
+     UILabel *pd = [[UILabel alloc] initWithFrame:CGRectMake(48, 28, kSideNavWidth - 72, 14)];
+-    pd.text = @(oxorany("@Solution"));
++    pd.text = @(oxorany("@LeMinhDuong2512"));
+     pd.font = MDFont(9, UIFontWeightMedium);
+     pd.textColor = MDMuted();
+     pd.adjustsFontSizeToFitWidth = YES;
+@@ -739,7 +739,7 @@
+     [_footerBar addSubview:_footerLeftLabel];
+ 
+     _footerRightLabel = [[UILabel alloc] initWithFrame:CGRectMake(kPanelWidth - 220, 0, 204, kFooterHeight)];
+-    _footerRightLabel.text = @(oxorany("dev: @Solution"));
++    _footerRightLabel.text = @(oxorany("dev: @LeMinhDuong2512"));
+     _footerRightLabel.font = MDFont(10, UIFontWeightMedium);
+     _footerRightLabel.textColor = MDMuted();
+     _footerRightLabel.textAlignment = NSTextAlignmentRight;
+@@ -1531,7 +1531,7 @@
+         aboutCard.layer.borderColor = MDLine().CGColor;
+         [_contentContainer addSubview:aboutCard];
+         UILabel *aboutLbl = [[UILabel alloc] initWithFrame:CGRectMake(14, 8, contentWidth - 48, 40)];
+-        aboutLbl.text = @(oxorany("Solution-FF External\ndev: @Solution"));
++        aboutLbl.text = @(oxorany("Solution-FF External\ndev: @LeMinhDuong2512"));
+         aboutLbl.numberOfLines = 2;
+         aboutLbl.font = MDFont(13, UIFontWeightMedium);
+         aboutLbl.textColor = MDMuted();
+diff -r _bak_handle/app/sources/SettingsViewController.mm Solution/app/sources/SettingsViewController.mm
+--- _bak_handle/app/sources/SettingsViewController.mm
++++ Solution/app/sources/SettingsViewController.mm
+@@ -275,7 +275,7 @@
+ #pragma mark - Contact
+ 
+ - (void)contact {
+-    NSString *handle = @"Solution";
++    NSString *handle = @"LeMinhDuong2512";
+     // The tg:// form opens the installed app, which is what people actually
+     // want; the https link is the fallback for a device without Telegram.
+     NSURL *appURL = [NSURL URLWithString:
+diff -r _bak_handle/esp/esp/esp.mm Solution/esp/esp/esp.mm
+--- _bak_handle/esp/esp/esp.mm
++++ Solution/esp/esp/esp.mm
+@@ -3519,12 +3519,13 @@
+ 
+    s_setNameEnabledGlobal = ESPPrefsBool(@"SetName", NO);
+ 
+-    NSString *customDefault = @"@Solution";
++    NSString *customDefault = @"@LeMinhDuong2512";
+     NSString *newName = AppSettingsObjectForKey(@"CustomName");
+     // Migrate old default names to new brand.
+     if (![newName isKindOfClass:[NSString class]] || ((NSString *)newName).length == 0 ||
+         [newName containsString:@"thanhhoa"] || [newName containsString:@"Thanhhoa"] ||
+-        [newName containsString:@"Ng_thanhhoa"] || [newName containsString:@"ng_thanhhoa"]) {
++        [newName containsString:@"Ng_thanhhoa"] || [newName containsString:@"ng_thanhhoa"] ||
++        [newName isEqualToString:@"@Solution"] || [newName isEqualToString:@"Solution"]) {
+         newName = customDefault;
+         AppSettingsSetObject(@"CustomName", customDefault);
+     }
